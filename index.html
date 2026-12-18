@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portail L1 Informatique – UPC</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <div class="entete-interieur">
+      <a class="logo" href="index.html">Portail L1 FASI</a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="menu-bouton" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="menu">
+        <a href="index.html" class="actif">Infos</a>
+        <a href="emploi-du-temps.html">Emploi du temps</a>
+        <a href="archives.html">Archives</a>
+        <a href="document.html">Documents</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteneur">
+
+    <section class="hero">
+      <p class="date" id="date-du-jour">Mardi 1 décembre 2026</p>
+      <h1>Programme d'aujourd'hui !</h1>
+      <div class="resume" id="resume"></div>
+      <p class="rappel">Tenue de ville et port du PC : selon la demande de chaque professeur.</p>
+    </section>
+
+    <section aria-labelledby="titre-annonces">
+      <h2 id="titre-annonces">Infos pour aujourd'hui</h2>
+      <div id="liste-annonces" class="liste">
+        <p class="vide">Chargement des infos… Si rien ne s'affiche, vérifie <strong>js/data.js</strong> (virgule ou guillemet oublié).</p>
+        <noscript><p class="vide">Active JavaScript pour voir les infos du jour.</p></noscript>
+      </div>
+    </section>
+
+    <section class="rapide" aria-label="Accès rapide">
+      <a href="emploi-du-temps.html">Voir la semaine</a>
+      <a href="documents.html">Télécharger un support</a>
+      <a href="archives.html">Chercher une ancienne annonce</a>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <p>Portail de la promotion L1 Informatique · UPC, Kinshasa</p>
+    <p>Une question ? Écris au <a href="contact.html">chef de promotion</a> . <a href="generateur.html">Espace CP</a></p>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>
