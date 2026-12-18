@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emploi du temps – Portail L1 Informatique</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <div class="entete-interieur">
+      <a class="logo" href="index.html">Portail L1 Info</a>
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="menu-bouton" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </label>
+      <nav class="menu">
+        <a href="index.html">Infos</a>
+        <a href="emploi-du-temps.html" class="actif">Emploi du temps</a>
+        <a href="archives.html">Archives</a>
+        <a href="document.html">Documents</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <section class="hero">
+      <h1>Emploi du temps</h1>
+      <p class="date">Du lundi au vendredi : 08h–12h, pause de 12h à 13h, puis 13h–17h. Le samedi : 08h–11h, puis 11h05–12h35. Le jour actuel est en bleu.</p>
+    </section>
+
+    <div class="tableau-wrap">
+      <table class="tableau">
+        <thead>
+          <tr><th>Jour</th><th>Cours 1<br>08h–12h</th><th>Cours 2<br>13h–17h</th></tr>
+        </thead>
+        <tbody id="corps-emploi"></tbody>
+      </table>
+    </div>
+    <p class="aide">La tenue de ville et le port du PC dépendent du professeur : regarde les infos du jour.</p>
+  </main>
+
+  <footer class="pied">
+    <p>Portail de la promotion L1 Informatique · UPC, Kinshasa</p>
+    <p>Une question ? Écris au <a href="contact.html">chef de promotion</a>.</p>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/page.js"></script>
+</body>
+</html>

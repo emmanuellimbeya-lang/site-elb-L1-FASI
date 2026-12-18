@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espace CP – Portail L1 Informatique</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <div class="entete-interieur">
+      <a class="logo" href="index.html">Portail L1 Info</a>
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="menu-bouton" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </label>
+      <nav class="menu">
+        <a href="index.html">Infos</a>
+        <a href="emploi-du-temps.html">Emploi du temps</a>
+        <a href="archives.html">Archives</a>
+        <a href="document.html">Documents</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteneur">
+
+    <!-- ÉCRAN 1 : code d'accès -->
+    <section id="ecran-code">
+      <div class="hero">
+        <h1>Espace du CP</h1>
+        <p class="date">Réservé au chef de promotion.</p>
+      </div>
+      <div class="formulaire">
+        <label for="code-acces">Code d'accès</label>
+        <input type="password" id="code-acces" autocomplete="off" inputmode="text">
+        <p id="erreur-code" class="msg ko" role="alert" hidden></p>
+        <button type="button" id="entrer">Entrer</button>
+        <p class="aide">Première connexion : le code par défaut est <strong>12345678</strong>. Change-le dès que tu es entré.</p>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 2 : espace du CP -->
+    <div id="ecran-cp" hidden>
+      <div class="hero">
+        <h1>Espace du CP</h1>
+        <p class="date">Publie une info : elle apparaît directement sur le portail.</p>
+      </div>
+
+      <div id="alerte-code" class="alerte" hidden>
+        Tu utilises encore le code par défaut. Ouvre « Mon compte » pour créer ton propre code.
+      </div>
+
+      <details class="carte" id="bloc-compte" open>
+        <summary>Mon compte</summary>
+        <div class="formulaire">
+
+          <h2>Mon code d'accès</h2>
+          <label for="nouveau-code">Nouveau code (6 caractères minimum)</label>
+          <input type="password" id="nouveau-code" autocomplete="new-password">
+          <label for="confirmer-code">Confirmer le code</label>
+          <input type="password" id="confirmer-code" autocomplete="new-password">
+          <button type="button" id="changer-code">Enregistrer mon code</button>
+          <p id="msg-code" class="msg" role="status" hidden></p>
+
+          <h2>Mon compte Gmail</h2>
+          <label for="email-cp">Adresse Gmail</label>
+          <input type="email" id="email-cp" placeholder="ton.adresse@gmail.com" autocomplete="email">
+          <button type="button" id="enregistrer-email">Enregistrer mon Gmail</button>
+          <p id="statut-compte" class="msg" role="status">Non connecté.</p>
+          <button type="button" id="connexion">Se connecter avec Google</button>
+          <button type="button" id="deconnexion" hidden>Se déconnecter</button>
+
+          <details class="carte">
+            <summary>Règles Firestore à coller (une seule fois)</summary>
+            <pre><code id="regles"></code></pre>
+            <button type="button" id="copier-regles">Copier les règles</button>
+          </details>
+        </div>
+      </details>
+
+      <form id="formulaire" class="formulaire" onsubmit="return false">
+        <label for="date">Date</label>
+        <input type="date" id="date" required>
+
+        <label for="cours">Cours</label>
+        <select id="cours" required></select>
+
+        <fieldset>
+          <legend>Statut de la séance</legend>
+          <label class="choix"><input type="radio" name="statut" value="maintenue" checked> Séance maintenue</label>
+          <label class="choix"><input type="radio" name="statut" value="annulee"> Séance annulée</label>
+          <label class="choix"><input type="radio" name="statut" value="levee"> Séance levée par le professeur</label>
+        </fieldset>
+
+        <fieldset id="bloc-tenue">
+          <legend>Tenue de ville</legend>
+          <label class="choix"><input type="radio" name="tenue" value="true" checked> Tenue de ville obligatoire</label>
+          <label class="choix"><input type="radio" name="tenue" value="false"> Tenue de ville non requise</label>
+          <label class="choix"><input type="radio" name="tenue" value="rien"> Ne pas préciser</label>
+        </fieldset>
+
+        <fieldset id="bloc-pc">
+          <legend>Port du PC</legend>
+          <label class="choix"><input type="radio" name="pc" value="true" checked> PC obligatoire</label>
+          <label class="choix"><input type="radio" name="pc" value="false"> PC non requis</label>
+          <label class="choix"><input type="radio" name="pc" value="rien"> Ne pas préciser</label>
+        </fieldset>
+
+        <label for="message">Message (facultatif)</label>
+        <textarea id="message" rows="3" placeholder="Ex. : Rattrapage jeudi de 13h à 17h, salle A12."></textarea>
+
+        <button type="button" id="publier">Publier maintenant</button>
+        <p id="msg-publier" class="msg" role="status" hidden></p>
+      </form>
+
+      <!-- Secours : seulement si la mise en ligne n'est pas encore configurée -->
+      <section id="resultat" class="resultat" hidden>
+        <h2>Ligne à coller dans data.js</h2>
+        <pre><code id="code"></code></pre>
+        <button type="button" id="copier">Copier la ligne</button>
+        <p class="aide">Colle-la dans <strong>INFOS</strong>, après le dernier bloc.</p>
+      </section>
+
+      <p class="espace-haut"><button type="button" id="verrouiller">Verrouiller l'espace</button></p>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <p>Portail de la promotion L1 Informatique · UPC, Kinshasa</p>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="../js/generateur.js"></script>
+</body>
+</html>
